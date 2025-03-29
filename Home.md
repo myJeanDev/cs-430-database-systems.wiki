@@ -47,3 +47,81 @@ Tasks:
 - Ensure deletions check for foreign key dependencies before removal.
 
 Deliverable: Submit a Python script (manager_app.py) with complete database integration.
+
+## Part 3: Airplane Test Recording Application
+You will complete the missing JDBC/PostgreSQL integration in a Java application that allows technicians to:
+
+Login using their credentials.
+
+Select an airplane and FAA test.
+
+Record a test event with date, duration, and score.
+
+Tasks:
+Implement the PostgreSQL connection using JDBC in Java.
+
+Write SQL queries for:
+
+Technician authentication using hashed passwords (SHA-256).
+
+Fetching airplane and FAA test lists.
+
+Inserting new test events.
+
+Deliverable: Submit a Java file (AirportTestApp.java) with complete database integration.
+
+
+## Grading
+Your project will be graded based on the correctness of your database implementation and the functionality of the applications.
+
+The create_database.sql script will be executed, and the resulting database will be compared with the relational model.
+
+We will check the use of at least one stored procedure.
+
+An automated tool will be used to run both the Flask and Java applications and test their functionality, checking if they execute without errors and correctly interact with the database.
+
+## Instructions
+To run the applications, you have two options: you can either run them remotely using the CS department’s Linux machines or locally on your machine.
+
+### Running Remotely
+You need remote access to the Linux machines in the CS department. If you have never accessed them remotely, refer to the following guides:
+
+[https://sna.cs.colostate.edu/remote-connection/vpn/Links to an external site.](https://sna.cs.colostate.edu/remote-connection/vpn/)
+
+[https://sna.cs.colostate.edu/remote-connection/ssh/Links to an external site.](https://sna.cs.colostate.edu/remote-connection/ssh/)
+
+[https://sna.cs.colostate.edu/remote-connection/gui/Links to an external site.](https://sna.cs.colostate.edu/remote-connection/gui/)
+
+Running the Flask app
+Once you have SSH access and have copied the project files to the remote machine, navigate to the project directory and execute the following:
+
+python management_app.py
+The Flask application will start and listen on port 5000.
+
+To access it locally from your machine, you must tunnel the remote port 5000 to your local port 5000. To do so, run the following command on your local machine:
+
+ssh -N -L 5000:localhost:5000 username@machine.cs.colostate.edu
+Where username is your CSUID and machine is the hostname of a CS department Linux machine. Now, you can access the Flask application using your local browser:
+
+http://127.0.0.1:5000
+Running the Java app
+To run the Java app remotely, you need to open a remote desktop session and start the application from the terminal by executing the following:
+
+java -cp .:postgresql-42.7.5.jar AirplaneTestApp.java
+
+### Running Locally
+If you prefer to run the applications locally, set up a Python virtual environment and install Flask and pyodbc to run the Flask application. Also, make sure Java is installed to run the Java app. You also need to install and set up the required PostgreSQL ODBC driver to work with pyodbc. The project files already include the PostgreSQL JDBC Driver.
+
+Then, from your activated Python virtual environment, execute the following command to run the Flask app:
+
+python management_app.py
+You should be able to access the Flask application using your local browser:
+
+http://127.0.0.1:5000
+To compile and run the Java app:
+
+java -cp .:postgresql-42.7.5.jar AirplaneTestApp.java
+In order for the applications to access the database on faure.cs.colostate.edu, you need to tunnel the remote port to the local port by executing the following command:
+
+ssh -N -L 5432:localhost:5432 username@faure.cs.colostate.edu
+Where username is your CSUID. This command forwards the local port 5432 to the remote database server, allowing both applications to connect to PostgreSQL as if running locally on localhost:5432.
