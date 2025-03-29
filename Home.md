@@ -22,6 +22,7 @@ Java Application: Complete the database integration for the Java application usi
 You are given incomplete code for the Python and Java applications. If the `ODBC/JDBC/PostgreSQL` integration and SQL queries are correctly implemented, both applications should work without modifications to the HTML templates or Python/Java code logic. The source files `manager_app.py` and `AirplaneTestApp.java` have comments with instructions on where to add/modify code.
 
 ## Part 1: Database Implementation in PostgreSQL
+![relational_model](https://github.com/Willeujeans/cs-430-database-systems/blob/main/relational_model-1.png)
 Tasks:
 - Create the PostgreSQL database using the provided relational model (figure above).
 - Define the tables, primary keys, and foreign keys.
