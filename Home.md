@@ -30,3 +30,20 @@ Tasks:
 - Implement at least one stored procedure to enforce a business rule at the database level.
 
 Deliverable: Submit an SQL script (create_database.sql) containing all the SQL commands to define the database and at least one stored procedure to implement a business rule. The script should not populate the database with data.
+
+## Part 2: Web Management Application
+You will complete the missing ODBC/PostgreSQL integration in a Python Flask application.
+
+Tasks:
+- Implement the PostgreSQL connection using ODBC.
+- Update the necessary tables to have a manager that can access the Flask application. Passwords should be stored as SHA-256 hashes (check out the example in password.py).
+- Write SQL queries for:
+ - Adding, updating, and deleting employees.
+ - Updating salaries and technicians' expertise.
+ - Managing airplane models and airplanes.
+ - Managing FAA test details.
+ - Viewing airworthiness tests recorded by technicians.
+- Ensure updates only modify non-empty fields.
+- Ensure deletions check for foreign key dependencies before removal.
+
+Deliverable: Submit a Python script (manager_app.py) with complete database integration.
