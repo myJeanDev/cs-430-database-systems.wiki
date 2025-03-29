@@ -20,3 +20,12 @@ Python Web-Based Application: Complete the database integration for the web-base
 Java Application: Complete the database integration for the Java application using JDBC (30 points).
 
 You are given incomplete code for the Python and Java applications. If the `ODBC/JDBC/PostgreSQL` integration and SQL queries are correctly implemented, both applications should work without modifications to the HTML templates or Python/Java code logic. The source files `manager_app.py` and `AirplaneTestApp.java` have comments with instructions on where to add/modify code.
+
+## Part 1: Database Implementation in PostgreSQL
+Tasks:
+- Create the PostgreSQL database using the provided relational model (figure above).
+- Define the tables, primary keys, and foreign keys.
+- Ensure all required constraints (e.g., NOT NULL, CHECK, UNIQUE, FOREIGN KEY) are correctly implemented.
+- Implement at least one stored procedure to enforce a business rule at the database level.
+
+Deliverable: Submit an SQL script (create_database.sql) containing all the SQL commands to define the database and at least one stored procedure to implement a business rule. The script should not populate the database with data.
