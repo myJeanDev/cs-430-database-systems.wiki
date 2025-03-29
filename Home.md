@@ -1,4 +1,6 @@
 # Project write up
+
+## Overview
 This assignment’s goal is to gain hands-on experience with PostgreSQL, ODBC, and JDBC. The project is based on the airport scenario introduced in Assignment 1.
 
 In this assignment, we introduce managers as a new disjoint specialization of employees. Managers use a web application to manage employees, airplanes, and view airplane test results, while technicians use a standalone application to record airplane tests.
